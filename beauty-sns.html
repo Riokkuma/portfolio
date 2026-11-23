@@ -145,109 +145,51 @@
 
     <!-- 
     ═══════════════════════════════════════════════════════════════
-    🌸 ヒーローセクション（ファーストビュー）
+    🌸 ヒーローセクション（ファーストビュー：2枠構成）
     ═══════════════════════════════════════════════════════════════
     -->
+
+    <!-- 枠①：志望・プロフィール枠 -->
     <div
-      class="mb-8 sm:mb-12 bg-gradient-to-br from-accent-pink/30 via-accent-purple/20 to-accent-yellow/30 rounded-2xl sm:rounded-3xl p-4 sm:p-7 md:p-8 shadow-xl sm:shadow-2xl border-2 border-primary/20 relative overflow-hidden">
+      class="mb-6 sm:mb-8 bg-gradient-to-br from-accent-pink/30 via-accent-purple/20 to-accent-yellow/30 rounded-2xl sm:rounded-3xl p-6 sm:p-10 shadow-xl border-2 border-primary/20 relative overflow-hidden">
       <!-- 装飾的な要素 -->
-      <div class="absolute top-3 right-3 sm:top-4 sm:right-4 text-4xl sm:text-6xl opacity-20 float-animation pointer-events-none" aria-hidden="true">💄</div>
-      <div class="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 text-3xl sm:text-5xl opacity-20 float-animation pointer-events-none" style="animation-delay: 0.5s;" aria-hidden="true">✨</div>
-      <div class="absolute top-1/2 left-1/4 text-2xl sm:text-4xl opacity-15 sparkle pointer-events-none" aria-hidden="true">💖</div>
+      <div class="absolute top-4 right-4 sm:top-6 sm:right-6 text-4xl sm:text-6xl opacity-20 float-animation pointer-events-none" aria-hidden="true">💄</div>
+      <div class="absolute bottom-4 left-4 text-3xl sm:text-5xl opacity-20 float-animation pointer-events-none" style="animation-delay: 0.5s;" aria-hidden="true">✨</div>
 
       <div class="relative z-10">
-        <!-- 🎯 志望が分かる1行 -->
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-white/90 border border-primary/30 rounded-full text-xs sm:text-sm font-bold text-primary mb-2 sm:mb-2.5 shadow-sm">
-          <span>🎯</span>
-          <span>加藤 吏恩 ｜ Webマーケティング志望（SNS運用・コンテンツ運用改善）</span>
+        <!-- 🎯 志望職種バッジ（最優先・最大強調） -->
+        <div class="mb-4 sm:mb-5">
+          <div class="inline-flex items-center flex-wrap gap-2 sm:gap-3 px-4 py-2 sm:px-6 sm:py-3 bg-gradient-to-r from-primary to-primary-hover text-white rounded-full shadow-lg border-2 border-primary/30">
+            <span class="text-base sm:text-2xl">🎯</span>
+            <span class="text-sm sm:text-base font-bold text-white/90 tracking-wider">加藤 吏恩</span>
+            <span class="text-white/40 hidden sm:inline">|</span>
+            <span class="text-base sm:text-xl md:text-2xl font-black text-accent-yellow tracking-wide">Webマーケティング志望</span>
+          </div>
         </div>
 
-        <h1 class="text-2xl sm:text-4xl md:text-5xl font-bold text-dark mb-1 flex flex-wrap items-center gap-2">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-dark mb-3 flex flex-wrap items-center gap-3">
           <span>美容SNS運用</span>
-          <span class="text-xl sm:text-3xl text-primary font-normal accent-yomogi">Veronica ヴェロニカ 🧸ᩚ</span>
-          <span class="text-2xl sm:text-4xl">💄</span>
+          <span class="text-2xl sm:text-3xl text-primary font-normal accent-yomogi">Veronica ヴェロニカ 🧸ᩚ</span>
+          <span class="text-3xl sm:text-4xl">💄</span>
         </h1>
 
-        <p class="text-xs sm:text-sm text-primary font-bold mb-2 flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span class="bg-primary/10 text-primary px-2 py-0.5 rounded text-[11px] sm:text-xs">運用歴2年以上（2024年9月開始）</span>
+        <p class="text-sm sm:text-base text-primary font-bold mb-4 sm:mb-5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <span class="bg-white/80 border border-primary/20 text-primary px-3 py-1 rounded-full text-xs sm:text-sm shadow-sm">運用歴2年以上（2024年9月開始）</span>
           <span>X: @Veronica_kuma</span>
-          <span>・</span>
+          <span class="text-primary/40">•</span>
           <span>LIPS: @veronica_kuma</span>
         </p>
 
-        <!-- 本人の軸・誠実なレビュー・AI役割分担 -->
-        <p class="text-xs sm:text-sm md:text-base text-text-main mb-3 leading-relaxed max-w-3xl">
-          本人の軸は「試して、直して、続けて育てる」。メリットとデメリットの両方を正直に書く姿勢を大切に、一次情報の実体験レビューを発信しています。AIは下書き・案出しに活用し、企画・情報確認・表現の調整・最終検品は本人が担当して継続的に改善を行っています。
+        <!-- 短縮した説明文（実態に即した内容） -->
+        <p class="text-sm sm:text-base md:text-lg text-text-main leading-relaxed mb-6 max-w-2xl font-medium">
+          軸は「試して、直して、続けて育てる」。実際に使って、自分が感じたことを大切に発信しています。
         </p>
 
-        <!-- 📊 実績数字カード（強い順に配置・スマホの最初の画面に収まるグリッド） -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mb-3.5 sm:mb-4">
-          <!-- ① 累計いいね数 -->
-          <div class="bg-white/90 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 border border-primary/20 shadow-sm flex flex-col justify-between">
-            <div>
-              <p class="text-[10px] sm:text-xs font-bold text-primary flex items-center gap-1 mb-0.5">
-                <span>💖</span> 累計いいね数
-              </p>
-              <p class="text-lg sm:text-2xl font-bold text-dark beauty-sns-stat-number leading-tight">
-                10,538<span class="text-xs sm:text-sm font-semibold ml-0.5">件</span>
-              </p>
-            </div>
-            <p class="text-[9px] sm:text-[11px] text-text-main/80 mt-1 pt-1 border-t border-primary/10 leading-tight">
-              オリジナル928件（'24.9〜'26.10）
-            </p>
-          </div>
-
-          <!-- ② 最多反響（単一投稿） -->
-          <div class="bg-white/90 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 border border-primary/20 shadow-sm flex flex-col justify-between">
-            <div>
-              <p class="text-[10px] sm:text-xs font-bold text-primary flex items-center gap-1 mb-0.5">
-                <span>🔥</span> 最多反響（単一投稿）
-              </p>
-              <p class="text-lg sm:text-2xl font-bold text-dark beauty-sns-stat-number leading-tight">
-                2,237<span class="text-xs sm:text-sm font-semibold ml-0.5">いいね</span>
-              </p>
-            </div>
-            <p class="text-[9px] sm:text-[11px] text-text-main/80 mt-1 pt-1 border-t border-primary/10 leading-tight">
-              日焼け止め比較（検証・比較）
-            </p>
-          </div>
-
-          <!-- ③ PR投稿・リピート実績 -->
-          <div class="bg-white/90 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 border border-primary/20 shadow-sm flex flex-col justify-between">
-            <div>
-              <p class="text-[10px] sm:text-xs font-bold text-primary flex items-center gap-1 mb-0.5">
-                <span>🤝</span> PR投稿・リピート実績
-              </p>
-              <p class="text-lg sm:text-2xl font-bold text-dark beauty-sns-stat-number leading-tight">
-                36<span class="text-xs sm:text-sm font-semibold ml-0.5">件</span> <span class="text-[11px] sm:text-xs text-primary font-bold">/ 4回リピート</span>
-              </p>
-            </div>
-            <p class="text-[9px] sm:text-[11px] text-text-main/80 mt-1 pt-1 border-t border-primary/10 leading-tight">
-              同一企業から4回継続依頼
-            </p>
-          </div>
-
-          <!-- ④ フォロワー数 -->
-          <div class="bg-white/90 backdrop-blur-sm rounded-xl p-2.5 sm:p-3 border border-primary/20 shadow-sm flex flex-col justify-between">
-            <div>
-              <p class="text-[10px] sm:text-xs font-bold text-primary flex items-center gap-1 mb-0.5">
-                <span>👥</span> 総フォロワー数
-              </p>
-              <p class="text-lg sm:text-2xl font-bold text-dark beauty-sns-stat-number leading-tight">
-                993<span class="text-xs sm:text-sm font-semibold ml-0.5">人</span>
-              </p>
-            </div>
-            <p class="text-[9px] sm:text-[11px] text-text-main/80 mt-1 pt-1 border-t border-primary/10 leading-tight">
-              X 560人 / LIPS 433人（2026年11月16日時点）
-            </p>
-          </div>
-        </div>
-
-        <!-- SNSリンク -->
-        <div class="flex flex-wrap gap-2.5 sm:gap-4">
+        <!-- SNSリンクボタン -->
+        <div class="flex flex-wrap gap-3 sm:gap-4">
           <a href="https://twitter.com/Veronica_kuma" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-4 py-2 sm:px-6 sm:py-2.5 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-full hover:scale-105 transition-all shadow-md text-xs sm:text-sm font-bold">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">
+            class="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-full hover:scale-105 transition-all shadow-md text-sm sm:text-base font-bold">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
               <path
                 d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
             </svg>
@@ -256,10 +198,85 @@
 
           <a href="https://lipscosme.com/users/n/@veronica_kuma?_t=gx8g&_r=A4G8Xg" target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-4 py-2 sm:px-6 sm:py-2.5 bg-gradient-to-r from-pink-500 to-red-500 text-white rounded-full hover:scale-105 transition-all shadow-md text-xs sm:text-sm font-bold">
-            <span class="text-base sm:text-lg">💄</span>
+            class="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 bg-gradient-to-r from-pink-500 to-red-500 text-white rounded-full hover:scale-105 transition-all shadow-md text-sm sm:text-base font-bold">
+            <span class="text-xl">💄</span>
             LIPS (@veronica_kuma)
           </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 枠②：実績数字カード枠 -->
+    <div
+      class="mb-10 sm:mb-14 bg-card-bg rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 shadow-lg border-2 border-primary/20">
+      <div class="flex items-center justify-between flex-wrap gap-2 mb-6 pb-3 border-b border-primary/10">
+        <h2 class="text-xl sm:text-2xl font-bold text-dark flex items-center gap-2">
+          <span>📊</span> 2年間の運用実績・主要数値
+        </h2>
+        <span class="text-xs sm:text-sm text-primary font-bold">※2026年11月16日時点</span>
+      </div>
+
+      <!-- 実績数字カード（4枚・ゆとりあるグリッド配置） -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <!-- ① 累計いいね数 -->
+        <div class="bg-white rounded-xl p-4 sm:p-5 border border-primary/15 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-primary flex items-center gap-1.5 mb-1.5">
+              <span>💖</span> 累計いいね数
+            </p>
+            <p class="text-2xl sm:text-3xl md:text-4xl font-bold text-dark beauty-sns-stat-number leading-tight my-1">
+              10,538<span class="text-sm sm:text-base font-normal ml-1">件</span>
+            </p>
+          </div>
+          <p class="text-[11px] sm:text-xs text-text-main/70 mt-2 pt-2 border-t border-primary/10 leading-tight">
+            オリジナル928件（'24.9〜'26.10）
+          </p>
+        </div>
+
+        <!-- ② 最多反響（単一投稿） -->
+        <div class="bg-white rounded-xl p-4 sm:p-5 border border-primary/15 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-primary flex items-center gap-1.5 mb-1.5">
+              <span>🔥</span> 最多反響（単一投稿）
+            </p>
+            <p class="text-2xl sm:text-3xl md:text-4xl font-bold text-dark beauty-sns-stat-number leading-tight my-1">
+              2,237<span class="text-sm sm:text-base font-normal ml-1">いいね</span>
+            </p>
+          </div>
+          <p class="text-[11px] sm:text-xs text-text-main/70 mt-2 pt-2 border-t border-primary/10 leading-tight">
+            日焼け止め比較（検証・比較）
+          </p>
+        </div>
+
+        <!-- ③ PR投稿・リピート実績 -->
+        <div class="bg-white rounded-xl p-4 sm:p-5 border border-primary/15 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-primary flex items-center gap-1.5 mb-1.5">
+              <span>🤝</span> PR投稿・リピート
+            </p>
+            <p class="text-2xl sm:text-3xl md:text-4xl font-bold text-dark beauty-sns-stat-number leading-tight my-1">
+              36<span class="text-sm sm:text-base font-normal ml-1">件</span>
+            </p>
+            <p class="text-xs sm:text-sm text-primary font-bold">同一企業4回リピート</p>
+          </div>
+          <p class="text-[11px] sm:text-xs text-text-main/70 mt-2 pt-2 border-t border-primary/10 leading-tight">
+            同一企業から4回継続依頼
+          </p>
+        </div>
+
+        <!-- ④ フォロワー数 -->
+        <div class="bg-white rounded-xl p-4 sm:p-5 border border-primary/15 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-primary flex items-center gap-1.5 mb-1.5">
+              <span>👥</span> 総フォロワー数
+            </p>
+            <p class="text-2xl sm:text-3xl md:text-4xl font-bold text-dark beauty-sns-stat-number leading-tight my-1">
+              993<span class="text-sm sm:text-base font-normal ml-1">人</span>
+            </p>
+          </div>
+          <p class="text-[11px] sm:text-xs text-text-main/70 mt-2 pt-2 border-t border-primary/10 leading-tight">
+            X 560人 / LIPS 433人（11/16時点）
+          </p>
         </div>
       </div>
     </div>
@@ -286,7 +303,7 @@
         </div>
         <div class="bg-white rounded-xl p-5 border border-primary/10 md:col-span-2">
           <p class="text-xs font-bold text-primary uppercase tracking-wider mb-1">運用目的・本人の軸</p>
-          <p class="text-dark">「試して、直して、続けて育てる」を軸に、本人撮影と実体験に基づきコスメやスキンケアの使用感を誠実に発信。メリットだけでなくデメリットも正直に伝えることで読者・企業双方からの信頼を獲得し、学業と無理なく両立できる継続可能な運用体制を構築する。</p>
+          <p class="text-dark">「試して、直して、続けて育てる」を軸に、実際に使って自分が感じたことを大切に誠実に発信。一次情報に基づくリアルな使用感レビューにより読者・企業双方からの信頼を獲得し、学業と無理なく両立できる継続可能な運用体制を構築する。</p>
         </div>
         <div class="bg-white rounded-xl p-5 border border-primary/10 md:col-span-2">
           <p class="text-xs font-bold text-primary uppercase tracking-wider mb-1">担当範囲・AI活用分担</p>
@@ -337,7 +354,7 @@
       <div class="bg-gradient-to-br from-accent-yellow/20 to-accent-pink/10 rounded-xl p-5 border border-primary/10 mb-6">
         <p class="text-xs font-bold text-primary uppercase tracking-wider mb-2">PR・案件実績</p>
         <p class="text-dark font-medium leading-relaxed">
-          PR投稿実績は36件。同じ企業から4回、リピートで依頼を受けています。一次情報の丁寧な検証とメリット・デメリットを誠実に伝えるレビュー姿勢が評価され、企業様との強固な信頼関係構築につながっています。
+          PR投稿実績は36件。同じ企業から4回、リピートで依頼を受けています。実際に使って感じたことを大切にする丁寧なレビュー姿勢が評価され、企業様との強固な信頼関係構築につながっています。
         </p>
       </div>
 
@@ -419,7 +436,7 @@
           <div class="text-4xl mb-3">💄</div>
           <h3 class="font-bold text-primary mb-2 text-lg">コスメ・スキンケアレビュー</h3>
           <p class="text-sm text-text-main">
-            実際に購入・使用した商品のみをレビュー。「試して、直して、続けて育てる」を軸に、メリットだけでなくデメリットも正直に発信。未使用品の投稿は行わない。
+            実際に購入・使用した商品のみをレビュー。「試して、直して、続けて育てる」を軸に、実際に使って自分が感じたことを大切に発信。未使用品の投稿は行わない。
           </p>
         </div>
 
@@ -496,7 +513,7 @@
                 <h5 class="font-bold text-blue-900 mb-2">コンテンツの特徴</h5>
                 <ul class="text-sm text-blue-700 space-y-1">
                   <li>• 本人撮影の写真・自然光検証</li>
-                  <li>• メリット・デメリット両面記載</li>
+                  <li>• 実際に使って感じたことを大切に記載</li>
                   <li>• キーワードを意識した本文設計</li>
                   <li>• 継続的な検証と改善</li>
                 </ul>
@@ -796,7 +813,7 @@
             </li>
             <li class="flex items-start gap-2">
               <span class="text-pink-500">✓</span>
-              <span>デメリットも正直に記載</span>
+              <span>実際に使って感じたことを大切に記載</span>
             </li>
           </ul>
         </div>
