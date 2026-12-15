@@ -1,0 +1,315 @@
+/* 全ページ共通の書体と配色。元に戻すには、このCSSの読み込みを外す。 */
+:root {
+    --paper: #FFFAF6;
+    --ink: #482E29;
+    --ink2: #684A42;
+    --berry: #A73F57;
+    --button-hover: #913449;
+    --button-active: #7E2C40;
+    --button-focus: #C86C80;
+    --pink: #FAEBE7;
+    --blush: #FAE7E4;
+    --peach: #ED9A86;
+    --underline: #F8B3AF;
+    --line: #ECD9D1;
+    --border-pink: #D6A8A2;
+    --text-main: var(--ink2);
+    --primary: var(--berry);
+    --body-font: "Noto Sans JP", sans-serif;
+    --heading-font: "Zen Maru Gothic", var(--body-font);
+}
+
+body.bg-bg-main {
+    color: var(--ink2);
+    background-color: var(--paper);
+}
+
+/* ヒーローのクマや足跡は、共通CSSの書体で表示する。 */
+#main-nav,
+.mobile-nav-link,
+body.text-text-main,
+header p,
+header a,
+main > section,
+main > div,
+footer {
+    font-family: var(--body-font);
+}
+
+header.min-h-screen h1 + p {
+    font-family: var(--heading-font);
+}
+
+/* 英字ロゴ、セクション名、実績の数字 */
+#main-nav .title-font,
+header.min-h-screen h1.title-font,
+main h1[lang="en"],
+header .section-tag,
+#about h2,
+#projects h2,
+#activities h2,
+main .from-accent-pink\/30 > h2.title-font,
+#contact h2,
+footer div.title-font,
+body .beauty-sns-stat-number,
+header .bg-card-bg > p:first-child {
+    font-family: "Fraunces", var(--heading-font);
+    font-weight: 600;
+    font-optical-sizing: none;
+    font-variation-settings: "opsz" 72;
+}
+
+.beauty-sns-stat-number > span,
+header .bg-card-bg > p:first-child > span {
+    font-family: var(--body-font);
+}
+
+header .bg-card-bg > p:first-child > span {
+    font-weight: 700;
+}
+
+/* ナビゲーションと本文 */
+#main-nav {
+    background-color: color-mix(in srgb, var(--pink) 90%, transparent);
+}
+
+#mobile-menu {
+    background-color: color-mix(in srgb, var(--paper) 95%, transparent);
+}
+
+#mobile-menu-close,
+body .bg-primary\/10,
+body .hover\:bg-primary\/10:hover {
+    background-color: var(--blush);
+}
+
+#mobile-menu-close:hover,
+body .hover\:bg-accent-pink:hover {
+    background-color: var(--underline);
+}
+
+body .text-dark,
+body .hover\:text-dark:hover {
+    color: var(--ink);
+}
+
+body .text-text-main,
+body .text-text-main\/70,
+body .text-text-main\/80,
+body .text-text-main\/90,
+.bear-nav-btn,
+footer .text-primary\/80 {
+    color: var(--ink2);
+}
+
+body .text-primary,
+body .text-accent-pink,
+body .hover\:text-primary:hover,
+body .beauty-sns-stat-number,
+header .bg-card-bg > p:first-child {
+    color: var(--berry);
+}
+
+/* カードとタグ */
+body .bg-card-bg,
+.school-card,
+body .hover\:bg-card-bg:hover {
+    background-color: white;
+}
+
+body .bg-primary\/5,
+body .hover\:bg-primary\/5:hover {
+    background-color: var(--pink);
+}
+
+body .border-primary\/5,
+body .border-primary\/10,
+body .border-primary\/15,
+body .border-primary\/20,
+body .border-primary\/25,
+.school-card,
+body .border-primary\/30 {
+    border-color: var(--line);
+}
+
+body .border-primary,
+body .border-accent-yellow,
+body .border-accent-pink,
+body .hover\:border-primary\/30:hover,
+body .hover\:border-primary\/40:hover,
+body .hover\:border-primary\/45:hover {
+    border-color: var(--border-pink);
+}
+
+.tag-chip {
+    color: var(--ink);
+    background-image: linear-gradient(135deg, var(--pink), var(--underline));
+}
+
+#projects .tag-chip {
+    background: linear-gradient(180deg, #F3DCD6, #FCEDE8);
+    box-shadow:
+        inset 0 2px 4.5px rgba(104, 74, 66, .19),
+        inset 0 -2px 4px rgba(255, 255, 255, .45);
+    color: #684A42;
+    border-radius: 999px;
+}
+
+/* ボタンとクマの耳 */
+body .bg-primary,
+body .hover\:bg-primary:hover,
+.bear-btn-primary,
+.bear-nav-btn:hover,
+.bear-nav-btn:hover::before,
+.bear-nav-btn:hover::after {
+    background-color: var(--berry);
+    color: white;
+}
+
+/* メインボタンと白地のサブボタン。図やラベルの bg-primary は対象外。 */
+body.bg-bg-main :is(a.bg-primary, button.bg-primary, .bear-btn, a.hover\:bg-primary, a.hover\:bg-accent-yellow):hover {
+    background-color: var(--button-hover);
+    color: white;
+}
+
+body.bg-bg-main :is(a.bg-primary, button.bg-primary, .bear-btn, a.hover\:bg-primary, a.hover\:bg-accent-yellow):active {
+    background-color: var(--button-active);
+    color: white;
+}
+
+body.bg-bg-main :is(a.bg-primary, button.bg-primary, .bear-btn, a.hover\:bg-primary, a.hover\:bg-accent-yellow):focus-visible {
+    outline: 2px solid var(--button-focus);
+    outline-offset: 3px;
+}
+
+/* 耳は本体の色の変化に追従し、位置と透明度は従来どおり動かす。 */
+body.bg-bg-main .bear-btn::before,
+body.bg-bg-main .bear-btn::after {
+    background-color: inherit;
+    transition-property: top, transform, opacity;
+}
+
+/* 作品紹介と連絡先。グラデーションの向きとサービス固有の色は維持する。 */
+body :is([class*="from-accent-pink/"], [class*="from-accent-yellow/"], [class*="from-accent-purple/"]) {
+    --tw-gradient-stops: var(--blush), var(--pink);
+}
+
+.video-link-btn {
+    background-image: linear-gradient(135deg, var(--berry), var(--ink2));
+}
+
+body .to-dark:is(.from-primary, .from-primary\/90),
+.beauty-sns-page .from-primary {
+    --tw-gradient-stops: var(--berry), var(--ink);
+}
+
+:is(.to-dark, .from-dark, .bg-dark, .beauty-sns-page .from-primary) .text-accent-yellow {
+    color: var(--blush);
+}
+
+.beauty-sns-page .text-primary\/40 {
+    color: color-mix(in srgb, var(--berry) 40%, transparent);
+}
+
+/* 学校紹介の見出しとカード */
+header .section-tag {
+    background-image: linear-gradient(135deg, var(--berry), var(--ink2));
+}
+
+#curriculum .from-dark {
+    --tw-gradient-stops: var(--ink), var(--berry);
+}
+
+#curriculum .bg-accent-yellow\/30 {
+    background-color: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+
+#about-school .bg-gradient-to-br,
+#omochi .bg-gradient-to-br {
+    --tw-gradient-stops: var(--paper), var(--blush);
+}
+
+#department .bg-primary\/60 {
+    background-color: var(--ink2);
+}
+
+#department .bg-primary\/30,
+#facilities .bg-primary\/20 {
+    background-color: var(--blush);
+}
+
+#omochi .bg-accent-pink.text-white {
+    background-color: var(--berry);
+}
+
+/* フッター */
+body .bg-dark {
+    background-color: var(--ink);
+}
+
+body .text-card-bg {
+    color: var(--paper);
+}
+
+body .border-card-bg {
+    border-color: var(--paper);
+}
+
+footer.bg-dark p.title-font,
+footer .hover\:text-accent-pink:hover {
+    color: var(--underline);
+}
+
+#bear-scroll-container {
+    background-color: color-mix(in srgb, var(--blush) 65%, transparent);
+    border-bottom-color: var(--line);
+}
+
+#bear-scroll-bar {
+    background-image: linear-gradient(90deg, var(--peach), var(--underline), var(--berry));
+}
+
+#mobile-menu.menu-open, #image-modal { transition-property: opacity; }
+/* キーボード移動中は、明暗両方の背景で現在位置を示す。 */
+body.bg-bg-main :is(a[href],button,summary,[role="button"]):focus-visible {
+    outline: 3px solid var(--berry);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px white;
+}
+body :is(a[href], button, summary, [role="button"]) {
+    scroll-margin-block: 80px 16px;
+}
+#mobile-menu .mobile-nav-link { scroll-margin-block: 8px; }
+#mobile-menu .menu-content { scroll-padding-block: 8px; }
+
+/* 静的な足跡だけを小画面で文字の外へ。歩く足跡には適用しない。 */
+@media (max-width: 767px) {
+    main > header.min-h-screen > [data-static-paw] {
+        left: auto;
+        right: -21px;
+        font-size: 15px;
+        line-height: 1;
+    }
+    main > header.min-h-screen > .bear-decoration.wiggle.top-10 {
+        top: 16px;
+    }
+}
+
+/* 小さな文字と明るい背景で確認した組み合わせのみ */
+body p.text-green-600.uppercase, body li.text-green-600 { color: #13763a; }
+body span.bg-yellow-500.text-white.animate-pulse {
+    color: var(--ink);
+    animation: none;
+}
+body a.bg-\[\#FF7F50\].text-white { color: var(--ink); }
+body span.bg-\[\#EEDCC6\].text-primary { color: var(--button-hover); }
+
+@media (prefers-reduced-motion: reduce) {
+    html, body { scroll-behavior: auto; }
+    .float, .wiggle, .fade-in-up, .nav-paw-trail svg, .walking-bear-body {
+        animation-duration: 1ms;
+        animation-delay: 0s;
+        animation-iteration-count: 1;
+    }
+    #mobile-menu, #mobile-menu .menu-content, #image-modal { transition: none; }
+}

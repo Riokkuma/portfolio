@@ -1,0 +1,118 @@
+/* トップ限定。色・濃さ・時間の調整はここ、サイズ・歩幅・頻度は scroll-paws.js。 */
+.scroll-paws {
+    --paw-fresh: #A73F57;
+    --paw-aged: #ECCAC4;
+    --paw-heart: #C86C80;
+    --paw-fresh-opacity: .9;
+    --paw-aged-opacity: .8;
+    --paw-fade: 1.6s;
+    --paw-stamp: .25s;
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 15;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+}
+
+#mobile-menu.menu-open ~ main .scroll-paws,
+header[data-hide-static-paws] [data-static-paw] {
+    visibility: hidden;
+}
+
+.scroll-paw {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--paw-size);
+    height: var(--paw-size);
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    transition: opacity .18s ease-out;
+}
+
+.scroll-paw.is-shown {
+    opacity: 1;
+}
+
+.scroll-paw svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+}
+
+.scroll-paw-print {
+    transform: rotate(var(--paw-turn));
+    color: var(--paw-fresh);
+    opacity: 0;
+}
+
+.scroll-paw-aged {
+    color: var(--paw-aged);
+    opacity: var(--paw-aged-opacity);
+}
+
+.scroll-paw-heart {
+    color: var(--paw-heart);
+    transform: scale(1.06);
+}
+
+/* 戻ってきた足跡は淡い状態のまま。新しい一歩だけを踏み込む。 */
+.scroll-paw.is-new {
+    animation: paw-stamp var(--paw-stamp) ease-out;
+}
+
+.scroll-paw.is-new .scroll-paw-print:first-child {
+    animation: paw-fade var(--paw-fade) ease-out var(--paw-stamp) backwards;
+}
+
+.scroll-paw.is-new .scroll-paw-aged {
+    animation: paw-soften var(--paw-fade) ease-out var(--paw-stamp) backwards;
+}
+
+.scroll-paw.is-new.is-heart .scroll-paw-print {
+    animation-delay: .36s;
+    animation-duration: .38s;
+}
+
+.scroll-paw.is-new .scroll-paw-heart {
+    animation: paw-heart .46s ease-out .36s backwards;
+}
+
+.scroll-paw .scroll-paw-glint {
+    inset: -66% auto auto -15%;
+    opacity: 0;
+}
+
+@keyframes paw-stamp {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(.82); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes paw-fade {
+    from { opacity: var(--paw-fresh-opacity); }
+    to { opacity: 0; }
+}
+
+@keyframes paw-soften {
+    from { opacity: 0; }
+    to { opacity: var(--paw-aged-opacity); }
+}
+
+@keyframes paw-heart {
+    from { opacity: 0; transform: scale(.76); }
+    to { opacity: 1; transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-paws {
+        display: none;
+    }
+
+    .scroll-paws * {
+        transition: none;
+        animation: none;
+    }
+}

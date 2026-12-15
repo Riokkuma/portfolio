@@ -1,0 +1,581 @@
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* 80px: ナビゲーション固定バー(h-16=64px)と適度な余白分 */
+    overflow-y: scroll; /* スクロールバー有無による横ブレ防止 */
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce-slow {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+@keyframes wiggle {
+
+    0%,
+    100% {
+        transform: rotate(-3deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+@keyframes paw-print {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.5);
+    }
+}
+
+@keyframes sparkle {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 1s ease-out backwards;
+}
+
+.animation-delay-500 {
+    animation-delay: 0.5s;
+}
+
+.bounce-slow {
+    animation: bounce-slow 3s ease-in-out infinite;
+}
+
+.float {
+    animation: float 4s ease-in-out infinite;
+}
+
+.wiggle {
+    animation: wiggle 2s ease-in-out infinite;
+}
+
+.paw-print {
+    position: absolute;
+    animation: paw-print 3s ease-out infinite;
+}
+
+.sparkle {
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+.float-animation {
+    animation: float 3s ease-in-out infinite;
+}
+
+body {
+    font-family: 'M PLUS Rounded 1c', 'Yu Gothic UI', 'Yu Gothic', '游ゴシック', 'Hiragino Kaku Gothic ProN', 'ヒラギノ角ゴ ProN W3', sans-serif;
+}
+
+.title-font {
+    font-family: 'Zen Maru Gothic', 'M PLUS Rounded 1c', 'Yu Gothic UI', 'Yu Gothic', '游ゴシック', sans-serif;
+}
+
+/* 見出しは Zen Maru Gothic（丸ゴシック）で統一 */
+h1,
+h2,
+h3 {
+    font-family: 'Zen Maru Gothic', 'M PLUS Rounded 1c', 'Yu Gothic UI', 'Yu Gothic', '游ゴシック', sans-serif;
+}
+
+.star-rating {
+    display: inline-flex;
+    gap: 0.25rem;
+}
+
+.star {
+    color: #F4C430;
+    font-size: 1.5rem;
+}
+
+.star-empty {
+    color: #E5D4C1;
+    font-size: 1.5rem;
+}
+
+.skill-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.skill-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    color: var(--text-main, #6E5C4F);
+}
+
+.skill-stars {
+    color: var(--primary, #A47148);
+    flex-shrink: 0;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+.project-detail-section {
+    border-left: 3px solid #A47148;
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.tag-chip {
+    background: linear-gradient(135deg, #F7C6C7 0%, #F4C430 100%);
+    color: #5C4033;
+    padding: 0.375rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: inline-block;
+    margin: 0.25rem;
+}
+
+.bear-decoration {
+    position: absolute;
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+/* 🐻 クマ型ボタン（共通） */
+.bear-btn,
+.bear-nav-btn {
+    position: relative;
+    padding: 0.5rem 1.25rem;
+    background-color: transparent;
+    border-radius: 999px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    text-decoration: none;
+    z-index: 10;
+}
+
+/* 耳（共通設定） */
+.bear-btn::before,
+.bear-btn::after,
+.bear-nav-btn::before,
+.bear-nav-btn::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    width: 14px;
+    height: 14px;
+    background-color: #E5D4C1;
+    /* 耳のベースカラー */
+    border-radius: 50%;
+    z-index: -1;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    opacity: 0;
+}
+
+.bear-btn::before,
+.bear-nav-btn::before {
+    left: 15%;
+    transform: rotate(-15deg);
+}
+
+.bear-btn::after,
+.bear-nav-btn::after {
+    right: 15%;
+    transform: rotate(15deg);
+}
+
+/* ホバー時の耳の動きと色 */
+.bear-btn:hover,
+.bear-nav-btn:hover {
+    transform: translateY(-2px);
+    color: #FFF9F4;
+    /* card-bg */
+}
+
+/* ナビゲーションボタン固有の色（背景が薄い場合用） */
+.bear-nav-btn {
+    color: #6E5C4F;
+    /* text-main */
+}
+
+/* 茶色のボタン（プロジェクト詳細など） */
+.bear-btn-primary {
+    background-color: #A47148;
+    /* primary */
+    color: #FFF9F4;
+    /* card-bg */
+}
+
+.bear-btn:hover::before,
+.bear-btn:hover::after,
+.bear-nav-btn:hover::before,
+.bear-nav-btn:hover::after {
+    opacity: 1;
+    top: -8px;
+    background-color: #A47148;
+    /* primary */
+}
+
+/* 茶色ボタンホバー時の耳の色調整 */
+.bear-btn-primary:hover::before,
+.bear-btn-primary:hover::after {
+    background-color: #5C4033;
+    /* dark */
+}
+
+.bear-btn-primary:hover {
+    background-color: #5C4033;
+    /* dark */
+}
+
+/* ナビボタンホバー時の背景色 */
+.bear-nav-btn:hover {
+    background-color: #A47148;
+}
+
+/* 白背景のクマボタン（About Meなど）もホバー時に背景を付け、白文字が消えないようにする */
+.bear-btn:not(.bear-btn-primary):hover {
+    background-color: #A47148;
+}
+
+.bear-btn:hover::before,
+.bear-nav-btn:hover::before {
+    transform: translateX(-4px) rotate(-25deg);
+}
+
+.bear-btn:hover::after,
+.bear-nav-btn:hover::after {
+    transform: translateX(4px) rotate(25deg);
+}
+
+/* 📱 スマホ用ハンバーガーメニュー画面 */
+#mobile-menu {
+    /* 初期状態はCSS側でも隠しておき、ページ表示直後に一瞬見えるのを防ぐ */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+#mobile-menu.menu-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+#mobile-menu .menu-content {
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform: translateY(20px) scale(0.95);
+}
+
+#mobile-menu.menu-open .menu-content {
+    transform: translateY(0) scale(1);
+}
+
+/* 🐾 メニュー内の肉球アイコン */
+.menu-paw {
+    display: inline-block;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.3s ease;
+}
+
+#mobile-menu.menu-open .menu-paw {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* メニューリンクごとの遅延表示 */
+#mobile-menu.menu-open .mobile-nav-link:nth-child(1) { transition-delay: 0.1s; }
+#mobile-menu.menu-open .mobile-nav-link:nth-child(2) { transition-delay: 0.2s; }
+#mobile-menu.menu-open .mobile-nav-link:nth-child(3) { transition-delay: 0.3s; }
+#mobile-menu.menu-open .mobile-nav-link:nth-child(4) { transition-delay: 0.4s; }
+#mobile-menu.menu-open .mobile-nav-link:nth-child(5) { transition-delay: 0.5s; }
+
+/* ==========================================================================
+   📌 フォント・タイポグラフィ共通設定（お片付けで追加） 🐻🐾
+   ========================================================================== */
+
+/* 🌸 手書き風フォント（Yomogi）適用（ページ別制御用） */
+.font-yomogi {
+    font-family: 'Yomogi', sans-serif !important;
+    font-size: 105%;
+    letter-spacing: 0.02em;
+}
+
+/* Yomogi適用ページ内のフォントサイズ微調整（HTML側の書き換え不要！） */
+.font-yomogi .text-sm {
+    font-size: 0.95rem !important;
+    line-height: 1.6;
+}
+
+.font-yomogi .bear-nav-btn {
+    font-size: 1.1rem !important;
+    padding: 0.5rem 1rem !important;
+}
+
+.font-yomogi .mobile-nav-link {
+    font-size: 1.75rem !important;
+}
+
+/* 🏫 Zen丸ゴシック適用（ページ別制御用） */
+.font-zen-maru {
+    font-family: 'Zen Maru Gothic', sans-serif !important;
+    color: #5C4033;
+}
+
+
+/* ==========================================================================
+   🎬 クリエイティブページ固有スタイル (creative.html) 🎨
+   ========================================================================== */
+.video-link-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-link-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 20px 40px -10px rgba(164, 113, 72, 0.3);
+}
+
+.video-link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.9rem 1.5rem;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #F7C6C7, #E6B8E8, #A47148);
+    box-shadow: 0 10px 25px rgba(164, 113, 72, 0.25);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.video-link-btn:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+.tool-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tool-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -10px rgba(164, 113, 72, 0.25);
+}
+
+/* ==========================================================================
+   ✈️ 海外研修レポートページ固有スタイル (foreign-internship.html) 🇺🇸
+   ========================================================================== */
+.timeline-item {
+    position: relative;
+    padding-left: 3rem;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    top: 2rem;
+    bottom: -1rem;
+    width: 2px;
+    background: linear-gradient(to bottom, #A47148, transparent);
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: white;
+    border: 3px solid #A47148;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    z-index: 1;
+}
+
+/* ==========================================================================
+   🏫 学校紹介ページ固有スタイル (school.html) 🎒
+   ========================================================================== */
+.school-card {
+    background-color: #FFF9F4;
+    border-radius: 2rem;
+    box-shadow: 0 10px 30px -10px rgba(164, 113, 72, 0.15);
+    border: 2px solid rgba(164, 113, 72, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.school-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px -10px rgba(164, 113, 72, 0.2);
+}
+
+.section-tag {
+    background: linear-gradient(135deg, #F7C6C7 0%, #F4C430 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
+}
+
+.floating-paw {
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* 🐻 画像の簡単保存防止（ドラッグ・長押し禁止） 🐾 */
+img {
+    /* ドラッグして保存するのを禁止するよ */
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+    user-drag: none;
+
+    /* スマホでの長押しメニューや、画像の選択を禁止するよ */
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+/* ==========================================================================
+   🐻 抽出ギミック 1: スクロール進捗ゲージ ＋ 歩くクマ (Walking Bear Progress Bar)
+   ========================================================================== */
+#bear-scroll-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 20px; /* くまが小さくなったのでバーも調整したよ🐻 */
+    background: rgba(226, 199, 169, 0.4);
+    border-bottom: 2px solid rgba(164, 113, 72, 0.15);
+    z-index: 1000;
+    pointer-events: none;
+}
+
+#bear-scroll-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #E2C7A9 0%, #F4CDD5 50%, #A47148 100%);
+    border-radius: 0 8px 8px 0;
+    transition: width 0.1s linear;
+}
+
+#walking-bear-wrapper {
+    position: fixed;
+    top: 1px; /* バーの中にくまをしっかり収めるよ🐻 */
+    left: 0%;
+    transform: translateX(-50%);
+    z-index: 1001;
+    pointer-events: none;
+    transition: left 0.1s linear;
+}
+
+.walking-bear-svg {
+    width: 44px;  /* バーに収まるサイズに調整🐻 */
+    height: 28px;
+    /* scaleXリバースなし！SVGから直接右向きに描くよ🐻 */
+    filter: drop-shadow(0 3px 6px rgba(74, 58, 49, 0.3));
+}
+
+/* スクロール中に足を動かすアニメーション */
+.is-scrolling .walking-bear-leg-left {
+    animation: bear-walk-leg 0.3s ease-in-out infinite alternate;
+}
+.is-scrolling .walking-bear-leg-right {
+    animation: bear-walk-leg 0.3s ease-in-out infinite alternate-reverse;
+}
+.is-scrolling .walking-bear-body {
+    animation: bear-walk-bob 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes bear-walk-leg {
+    0% { transform: translateY(0px) rotate(0deg); }
+    100% { transform: translateY(-2px) rotate(12deg); }
+}
+
+@keyframes bear-walk-bob {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-1.5px); }
+}
+
+/* ==========================================================================
+   🐻 抽出ギミック 2: マウスを目で追うクマ (Follow Bear)
+   ========================================================================== */
+.follow-bear-container {
+    display: inline-block;
+    position: relative;
+}
+
+.follow-bear-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.follow-bear-pupil {
+    transition: transform 0.05s ease-out;
+}

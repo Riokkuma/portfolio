@@ -1,0 +1,95 @@
+/* ゲージと歩くクマは、耳を含むナビの背面を通る。 */
+#main-nav #bear-scroll-container,
+#main-nav #walking-bear-wrapper {
+    position: absolute;
+    z-index: 1;
+}
+
+#main-nav > div:first-child {
+    position: relative;
+    z-index: 2;
+}
+
+#main-nav .bear-nav-btn {
+    transform: none;
+}
+
+#main-nav .bear-nav-btn::before,
+#main-nav .bear-nav-btn::after {
+    top: -8px;
+    transform: none;
+    pointer-events: none;
+}
+
+#main-nav .bear-nav-btn::before {
+    left: max(6px, 12%);
+}
+
+#main-nav .bear-nav-btn::after {
+    right: max(6px, 12%);
+}
+
+#main-nav .bear-nav-btn:is(:hover, :focus-visible),
+#main-nav .bear-nav-btn:is(:hover, :focus-visible)::before,
+#main-nav .bear-nav-btn:is(:hover, :focus-visible)::after {
+    background-color: var(--berry, #A73F57);
+    color: white;
+    opacity: 1;
+}
+
+#mobile-menu-btn {
+    position: relative;
+}
+
+.nav-paw-trail {
+    position: absolute;
+    display: flex;
+    gap: 5px;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--berry, #A73F57);
+    pointer-events: none;
+}
+
+/* 学校紹介の48pxボタンでも、C案の40pxボタンと同じ高さに足跡を出す。 */
+#mobile-menu-btn .nav-paw-trail {
+    top: calc(50% + 20px);
+}
+
+.nav-paw-trail svg {
+    width: 11px;
+    height: 11px;
+    animation: nav-paw-step 0.64s ease-out both;
+}
+
+.nav-paw-trail svg + svg {
+    animation-delay: 0.18s;
+}
+
+@keyframes nav-paw-step {
+    0% { opacity: 0; transform: scale(0.55) rotate(-16deg); }
+    25%, 65% { opacity: 1; transform: scale(1) rotate(-16deg); }
+    100% { opacity: 0; transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-paw-trail svg {
+        animation: none;
+    }
+}
+
+/* 低い画面では閉じるボタンの下でリンク一覧だけをスクロールする。 */
+@media (max-height: 575px) {
+    #mobile-menu {
+        padding: 88px 16px 16px;
+    }
+
+    #mobile-menu .menu-content {
+        width: 100%;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        padding-block: 4px;
+    }
+}

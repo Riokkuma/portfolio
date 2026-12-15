@@ -1,0 +1,88 @@
+/* Only this separate edition owns these layers. The D3 illustration remains intact. */
+.compact-hardware { display:none; pointer-events:none; }
+#palette .compact-art { --axis:51.75%; --rise:1170ms; }
+@media(prefers-reduced-motion:no-preference) {
+    html[data-lid] .compact-hardware {
+        display:block; position:absolute; inset:0; z-index:2;
+        perspective:256cqw; perspective-origin:50% var(--axis);
+    }
+    .compact-hardware *, .compact-hardware *::after { pointer-events:none; }
+    html:is([data-lid=closed],[data-lid=opening]) .compact-art > .cover-picture {
+        clip-path:inset(var(--axis) 0 0);
+        filter:none;
+    }
+    html:is([data-lid=closed],[data-lid=opening]) .mirror-caption,
+    html:is([data-lid=closed],[data-lid=opening]) .pigment::after,
+    html:is([data-lid=closed],[data-lid=opening]) .pigment .ink-mark { opacity:0; }
+    .lid-motion,.lid-outer,.lid-mirror,.compact-shadow {
+        position:absolute; inset:0; transform-origin:50% var(--axis);
+    }
+    .lid-motion { transform-style:preserve-3d; transform:rotateX(-180deg); }
+    .lid-outer,.lid-mirror { backface-visibility:hidden; }
+    .lid-outer { transform:rotateX(180deg) translateZ(1.28cqw); }
+    .lacquer { width:100%; height:100%; display:block; }
+    .lid-mirror {
+        background:url('../photo/palette.webp') center/100% 100% no-repeat;
+        clip-path:inset(0 0 calc(100% - var(--axis)));
+    }
+    .lid-edge {
+        position:absolute; left:10.75%; right:10.75%; top:8.65%; height:1.4cqw;
+        border-radius:50% / 20%;
+        transform-origin:50% 0; transform:rotateX(-90deg);
+        background:linear-gradient(to bottom,#e3b3a5 0,#f7d1be 26%,#d99d8f 72%,#bb857b);
+        opacity:0;
+    }
+    .compact-shadow {
+        inset:52% 7.3% 4%; background:#643126; border-radius:11% / 19%;
+        opacity:.13; box-shadow:0 .6cqw 1.7cqw #693d31; transform-origin:50% 0;
+    }
+    html[data-lid=opening] .lid-motion {
+        animation:raise-cover var(--rise) cubic-bezier(.38,.035,.18,1) forwards;
+    }
+    html[data-lid=opening] .lid-edge { animation:rim-turn var(--rise) linear both; }
+    html[data-lid=opening] .compact-shadow { animation:contact-shade var(--rise) ease forwards; }
+    html[data-lid=opening] .mirror-caption { animation:caption-in 360ms 700ms ease-out both; }
+    html[data-lid=opening] .pigment[aria-pressed=true] .ink-mark,
+    html[data-lid=opening] .pigment[aria-pressed=true]::after { animation:caption-in 210ms 690ms ease-out both; }
+    html[data-lid=polish] .compact-hardware .lid-motion,
+    html[data-lid=polish] .compact-hardware .compact-shadow { display:none; }
+    .mirror-light {
+        position:absolute; overflow:hidden; left:11.3%; right:11.4%; top:15.65%; bottom:52.6%;
+        border-radius:8% / 18%;
+    }
+    html[data-lid=polish] .mirror-light::after {
+        content:"";position:absolute;inset:-10% 0;
+        background:linear-gradient(108deg,transparent 24%,#ffe4bf29 36%,#fff4dd8a 46%,#fff6e6a8 49%,#ffecd84d 54%,transparent 68%);
+        transform:translateX(-85%); animation:satin 900ms cubic-bezier(.33,.08,.42,1) both;
+    }
+    html[data-lid=polish] .pigment[aria-pressed=true] .ink-mark {
+        animation:single-twinkle 525ms 390ms ease-in-out;
+    }
+    @keyframes raise-cover { from{transform:rotateX(-180deg)} to{transform:rotateX(0deg)} }
+    @keyframes rim-turn { 0%,16%,54%,100%{opacity:0} 24%,43%{opacity:1} }
+    @keyframes contact-shade { from{transform:scaleY(1);opacity:.16} 60%,100%{transform:scaleY(.05);opacity:0} }
+    @keyframes caption-in { from{opacity:0} to{opacity:1} }
+    @keyframes satin { from{transform:translateX(-85%)} to{transform:translateX(85%)} }
+    @keyframes single-twinkle { 0%,100%{transform:scale(1);color:var(--ink)} 45%{transform:scale(1.16) rotate(-9deg);color:#b26b35;filter:drop-shadow(0 0 2px #f3be87)} }
+}
+/* E1 and E2 only. Preserve the original hit areas. */
+@media (max-width:767px) {
+    #palette .d-head svg { width:11px; height:11px; }
+    #palette .pigment .ink-mark { width:clamp(10px, 3vw, 12px); bottom:calc(100% + 1px); }
+    #palette .lid-outer #e-detail { transform-box:fill-box; transform-origin:center; transform:scale(.78); }
+    #palette .choice-link {
+        background-image:linear-gradient(110deg,#f8dcd68a,transparent 37%,#feefe93b);
+        box-shadow:inset 0 1px 0 #fffaf6,0 3px 8px #684a420b;
+    }
+    #palette .choice-link > svg { color:var(--berry); }
+    #palette .sample-no { font-variant-numeric:tabular-nums; }
+    #palette .step-shade { border-color:#dfbdb4; background-color:#fff9f6; }
+    #palette .step-shade:active { background-color:#fae7e4; }
+    #palette .mirror-caption { text-shadow:0 1px 0 #fff6ebb0; }
+}
+@media (forced-colors:active) {
+    #palette .choice-link { background-image:none;box-shadow:none; }
+}
+
+/* The reflection passes behind the lettering. */
+html[data-lid=polish] #palette .mirror-caption { z-index:3; }

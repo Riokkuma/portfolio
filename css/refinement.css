@@ -1,0 +1,63 @@
+/* A · Strawberry Cocoa Refinement */
+body[data-layout="cover"] {
+    background:
+        radial-gradient(ellipse 58% 670px at 50% 310px,#fffcf9 0%,transparent 81%),
+        radial-gradient(ellipse 90% 760px at 50% 0,#fae1da 0%,#fff3edc4 70%,transparent 100%),
+        var(--paper);
+}
+body[data-edition] #main-nav { background-color: #fff9f2e6; }
+#folio .cover { padding-block: 30px 68px; }
+#folio .cover-plate { text-align: center; }
+.cameo {
+    display: flex; justify-content: center; gap: clamp(6px,2vw,36px);
+    align-items: center; position: relative;
+}
+.cameo .cover-picture { width: clamp(212px,28.5vh,318px); height: auto; }
+.cameo > svg { width: min(20vw,222px); color: #b97165; opacity: .86; }
+.cameo > svg:last-child { transform: scaleX(-1); }
+#folio .eyebrow { margin-top: 18px; gap: 12px; justify-content: center; letter-spacing: .26em; }
+#folio .cover-logo { margin-block: 6px 4px; font-size: clamp(4rem,11.8vh,7.5rem); }
+#folio .cover-story { margin: 8px auto 0; text-wrap: balance; }
+#folio .cover-role { margin-top: 15px; }
+#folio .figures { margin: 24px auto 23px; max-width: 595px; }
+#folio .cover-actions { justify-content: center; flex-direction: column; }
+#folio .chapter .serial { border: 1px solid #e3b1a5; padding: 9px 9px 7px; border-radius: 54% 54% 47% 47%; color: var(--berry); }
+#folio .piece .postage { border: 1px solid #edc5ba; border-radius: 60% 60% 46% 46%; box-shadow: inset 0 0 0 4px var(--sheet); }
+#folio .piece .legend { font-style: italic; }
+#folio .piece { background-image: linear-gradient(105deg, #fff9f4, transparent 25%); }
+#folio .piece:target { border-color: var(--berry); }
+#folio #contact > div { border-radius: 60px 18px; box-shadow: inset 0 0 0 8px var(--paper), inset 0 0 0 9px #f9d8ca8a; }
+#folio .portrait-pair::after {
+    content: ""; width: 28%; height: 8%; top: 3%; right: 12%; position: absolute;
+    background: repeating-linear-gradient(45deg,#f2c5be 0 6px,#f8cec7 6px 12px);
+    transform: rotate(8deg); opacity: .82; z-index: 3;
+}
+body[data-layout="inner"] .folio-index { border-bottom: 1px solid var(--folio-line); }
+@media (min-width: 768px) and (max-height: 780px) {
+    #folio .cover-logo { font-size: 5.3rem; }
+    #folio .cameo img { width: 184px; }
+}
+@media (max-width: 767px) {
+    #folio .cover { padding-top: 32px; }
+    #folio .cover-logo { font-size: clamp(3.55rem,16.8vw,5.5rem); }
+    #folio .cameo img { width: clamp(152px,51vw,217px); }
+    .cameo { gap: 0; }
+    .cameo > svg { width: min(17vw,110px); }
+    #folio .eyebrow { margin-top: 15px; }
+    #folio .figures { margin-block: 20px 24px; }
+    #folio .chapter .serial { padding: 6px; }
+    #folio #contact > div { border-radius: 36px 15px; }
+}
+@media (max-width: 480px) {
+    #folio .cover-story { max-width: 21em; }
+}
+
+@media (max-width:375px) {
+    #folio .cover .cameo img { width: 146px; }
+    #folio .cover { padding-top: 24px; }
+    #folio .cover .eyebrow { margin-top: 11px; }
+    #folio .figures { margin-block: 15px 19px; }
+}
+@media (min-width:970px) {
+    #folio .cover-story { max-width: 28em; }
+}

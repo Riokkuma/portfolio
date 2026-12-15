@@ -1,0 +1,38 @@
+/* Run below the labels and behind the selected tab. Keep the 65px nav. */
+body[data-edition] #main-nav.e-runner > div:first-child {padding-top:4px}
+body[data-edition] #main-nav.e-runner #bear-scroll-container {
+    top:auto;bottom:0;height:3px;
+}
+.e-run-lane { position:absolute;inset:0;z-index:1;pointer-events:none; }
+.e-run-lane.behind-tab {
+    mask-image:linear-gradient(to right,#000 calc(var(--hide-left) - 3px),transparent var(--hide-left),transparent var(--hide-right),#000 calc(var(--hide-right) + 3px));
+}
+#main-nav.e-runner #walking-bear-wrapper {
+    top:auto; bottom:3px; width:20.5px; height:14px;
+}
+body[data-edition] #main-nav.e-runner .walking-bear-svg {
+    width:20.5px;height:14px;display:block;overflow:visible;filter:drop-shadow(0 .6px .5px #77433926);
+}
+@media(prefers-reduced-motion:reduce) {
+    #main-nav.e-runner :is(#walking-bear-wrapper, #bear-scroll-bar) { transition:none; }
+    #main-nav.e-runner .is-scrolling :is(.walking-bear-body,.walking-bear-leg-left,.walking-bear-leg-right) { animation:none; }
+}
+#folio .chapter .serial.e-badge {
+    width:54px;height:51px;display:grid;place-items:center;
+    flex:none;padding:0;border:0;line-height:1;position:relative;
+    color:var(--berry);
+}
+.e-badge svg{width:100%;height:100%;display:block;overflow:visible}
+#folio .chapter .serial.e-badge svg {width:100%;height:100%}
+.e-badge .e-digit {
+    font:600 1.82rem/1 var(--serif);font-variation-settings:"opsz" 72;
+    position:absolute;inset:0;display:grid;place-items:center;letter-spacing:-.04em;
+    font-variant-numeric:lining-nums;
+}
+.e-badge[data-design="D"] .e-digit {font-size:1.4rem;padding-top:5px}
+.e-badge .e-ink {color:var(--ink);stroke:var(--ink)}
+@media(max-width:767px){
+    #folio .chapter .serial.e-badge {width:40px;height:calc(14px + 26px * 33 / 34)}
+    .e-badge .e-digit {font-size:1.42rem}
+    .e-badge[data-design="D"] .e-digit {font-size:1.07rem;padding-top:3px}
+}
